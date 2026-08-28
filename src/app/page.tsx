@@ -1,69 +1,246 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Home() {
+  const { language } = useLanguage();
+
+  const isHindi = language === "hi";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      {/* Hero */}
+      <section className="hero-section">
+        <div className="container hero-content">
+          <span className="hero-badge">
+            {isHindi ? "छात्र प्लेटफ़ॉर्म" : "Student Platform"}
+          </span>
+
+          <h1>
+            {isHindi ? (
+              <>
+                छात्रों के लिए सब कुछ,
+                <br />
+                <span>एक ही जगह।</span>
+              </>
+            ) : (
+              <>
+                Everything students need,
+                <br />
+                <span>in one place.</span>
+              </>
+            )}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p>
+            {isHindi
+              ? "अकादमिक संसाधन, परीक्षाएँ, टूल्स, छात्रवृत्तियाँ और करियर अवसर — सब एक ही प्लेटफ़ॉर्म पर।"
+              : "Discover academic resources, exams, tools, scholarships and career opportunities — all in one platform."}
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+
+          <div className="home-search">
+            <input
+              type="search"
+              placeholder={
+                isHindi
+                  ? "पेपर, कोर्स, परीक्षा खोजें..."
+                  : "Search for papers, courses, exams..."
+              }
+              aria-label={isHindi ? "Adyvio खोजें" : "Search Adyvio"}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <button type="button">
+              {isHindi ? "खोजें" : "Search"}
+            </button>
+          </div>
+
+          <div className="popular-searches">
+            <span>{isHindi ? "लोकप्रिय:" : "Popular:"}</span>
+            <span>DU PYQ</span>
+            <span>BA Papers</span>
+            <span>{isHindi ? "सेमेस्टर पेपर" : "Semester Papers"}</span>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Sections */}
+      <section className="sections-section">
+        <div className="container">
+          <div className="section-heading">
+            <span>
+              {isHindi ? "ADYVIO एक्सप्लोर करें" : "EXPLORE ADYVIO"}
+            </span>
+
+            <h2>
+              {isHindi
+                ? "आप क्या खोज रहे हैं?"
+                : "What are you looking for?"}
+            </h2>
+
+            <p>
+              {isHindi
+                ? "अकादमिक्स से शुरुआत करें या Adyvio पर आने वाली सुविधाओं को देखें।"
+                : "Start with academics or explore what is coming next on Adyvio."}
+            </p>
+          </div>
+
+          <div className="section-grid">
+            <Link href="/academics" className="feature-card active-card">
+              <div className="card-icon">🎓</div>
+
+              <div>
+                <h3>{isHindi ? "अकादमिक्स" : "Academics"}</h3>
+
+                <p>
+                  {isHindi
+                    ? "विश्वविद्यालय संसाधन, प्रश्न पत्र और अध्ययन सामग्री खोजें।"
+                    : "Find university resources, question papers and study materials."}
+                </p>
+              </div>
+
+              <span className="card-link">
+                {isHindi ? "अकादमिक्स देखें →" : "Explore Academics →"}
+              </span>
+            </Link>
+
+            <Link href="/exams" className="feature-card">
+              <div className="card-icon">📝</div>
+
+              <div>
+                <h3>{isHindi ? "परीक्षाएँ" : "Exams"}</h3>
+
+                <p>
+                  {isHindi
+                    ? "प्रतियोगी और प्रोफेशनल परीक्षा संसाधन जल्द उपलब्ध होंगे।"
+                    : "Competitive and professional exam resources are coming soon."}
+                </p>
+              </div>
+
+              <span className="coming-badge">
+                {isHindi ? "जल्द आ रहा है" : "Coming Soon"}
+              </span>
+            </Link>
+
+            <Link href="/tools" className="feature-card">
+              <div className="card-icon">🧮</div>
+
+              <div>
+                <h3>{isHindi ? "टूल्स" : "Tools"}</h3>
+
+                <p>
+                  {isHindi
+                    ? "उपयोगी कैलकुलेटर और छात्र टूल्स जल्द उपलब्ध होंगे।"
+                    : "Useful calculators and student tools will be available here."}
+                </p>
+              </div>
+
+              <span className="coming-badge">
+                {isHindi ? "जल्द आ रहा है" : "Coming Soon"}
+              </span>
+            </Link>
+
+            <Link href="/scholarships" className="feature-card">
+              <div className="card-icon">🎓</div>
+
+              <div>
+                <h3>{isHindi ? "छात्रवृत्तियाँ" : "Scholarships"}</h3>
+
+                <p>
+                  {isHindi
+                    ? "छात्रवृत्ति के अवसर जल्द उपलब्ध होंगे।"
+                    : "Discover scholarship opportunities for students."}
+                </p>
+              </div>
+
+              <span className="coming-badge">
+                {isHindi ? "जल्द आ रहा है" : "Coming Soon"}
+              </span>
+            </Link>
+
+            <Link href="/career" className="feature-card">
+              <div className="card-icon">💼</div>
+
+              <div>
+                <h3>{isHindi ? "करियर" : "Career"}</h3>
+
+                <p>
+                  {isHindi
+                    ? "करियर संसाधन और अवसर जल्द उपलब्ध होंगे।"
+                    : "Career resources and opportunities will come soon."}
+                </p>
+              </div>
+
+              <span className="coming-badge">
+                {isHindi ? "जल्द आ रहा है" : "Coming Soon"}
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Adyvio */}
+      <section className="why-section">
+        <div className="container why-content">
+          <div>
+            <span className="section-label">
+              {isHindi ? "क्यों ADYVIO?" : "WHY ADYVIO?"}
+            </span>
+
+            <h2>
+              {isHindi ? (
+                <>
+                  छात्रों को ध्यान में रखकर
+                  <br />
+                  बनाया गया।
+                </>
+              ) : (
+                <>
+                  Built around
+                  <br />
+                  students.
+                </>
+              )}
+            </h2>
+
+            <p>
+              {isHindi
+                ? "Adyvio एक ऐसा प्लेटफ़ॉर्म है जहाँ छात्र अकादमिक संसाधन खोज सकते हैं और भविष्य में टूल्स, परीक्षाएँ, छात्रवृत्तियाँ और करियर संसाधन भी एक ही जगह पा सकेंगे।"
+                : "Adyvio is being built as a single platform where students can discover academic resources and, over time, access tools, exams, scholarships and career resources."}
+            </p>
+          </div>
+
+          <div className="why-points">
+            <div>
+              <strong>01</strong>
+              <span>
+                {isHindi ? "आसानी से खोजें" : "Easy to discover"}
+              </span>
+            </div>
+
+            <div>
+              <strong>02</strong>
+              <span>
+                {isHindi ? "मोबाइल फ्रेंडली" : "Mobile friendly"}
+              </span>
+            </div>
+
+            <div>
+              <strong>03</strong>
+              <span>
+                {isHindi ? "छात्रों के लिए बनाया गया" : "Built for students"}
+              </span>
+            </div>
+
+            <div>
+              <strong>04</strong>
+              <span>
+                {isHindi ? "और संसाधन जल्द" : "More resources coming"}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
